@@ -1,0 +1,142 @@
+\documentclass[10pt]{article}
+\usepackage[preprint]{tmlr}
+\usepackage{booktabs,longtable,amsmath,amssymb,array}
+\newcommand{\V}[2]{#2}% \V{statement id}{figure}: bound to the registries by check_manuscript.py
+\newcommand{\tg}[1]{\hspace{0pt}\texttt{\footnotesize[#1]}\hspace{0pt}}
+\newcommand{\mt}[1]{Mantis Table~#1}% table of the audited paper (our tables are cited with \ref)
+
+\title{Auditing Mantis: Scope Limits, Internal Inconsistencies, and a Traceable Verification Package}
+\author{Anonymous}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Mantis (Jiang et al., 2024) reports that instruction tuning on 721K multi-image examples gives open-source state-of-the-art results on eight multi-image benchmarks, and that large-scale interleaved pre-training is not necessary. We audit the published text, tables and appendix with exact integer arithmetic, without retraining or re-evaluating any model. Every statement is traced through a check function and the data tables it reads to a short list of root axioms, and carries an explicit evidence label. Seven statements of the paper reproduce exactly, including the headline gain of \V{F02}{13.017} points over seven shared benchmarks. Sixteen findings narrow or correct other statements: ``state of the art'' holds only among open models, since GPT-4V/o is higher than the best Mantis variant on six of eight benchmarks; dataset statistics are inconsistent; a zero is imputed into a baseline average; two tables disagree; and the conclusions on pre-training and ablations exceed the evidence. Three items remain quarantined for lack of external artifacts. A verification package with 75 golden assertions, three mutation-testing gates (73/73, 70/70 and 14/14 mutants detected), a layered integrity chain and a hash-chained audit log reproduces every check.
+\end{abstract}
+
+\noindent\textbf{Keywords:} multi-image language models, reproducibility audit, exact arithmetic, mutation testing, benchmark contamination
+
+\section{Introduction}
+Mantis \citep{jiang2024mantis} fine-tunes language-vision models on Mantis-Instruct, a 721K-example interleaved multi-image instruction set, and reports state-of-the-art open-source results on eight multi-image benchmarks (NLVR2 \citep{suhr2018nlvr2}, Q-Bench \citep{wu2023qbench}, Mantis-Eval, BLINK \citep{fu2024blink}, MVBench \citep{li2023mvbench}, MileBench \citep{song2024milebench}, MuirBench \citep{wang2024muirbench} and MMIU \citep{meng2024mmiu}) against baselines that include Idefics2 \citep{laurencon2024idefics2} and VILA \citep{lin2023vila}, together with competitive single-image scores. Its central message is that multi-image ability can be obtained by low-cost instruction tuning rather than by pre-training on web-scale interleaved corpora such as OBELICS \citep{laurencon2023obelics}.
+
+This paper is a critique, not a replication. We do not retrain models or rerun benchmarks. We ask which statements follow from what the paper prints, which are internally inconsistent, and which cannot be assessed without external artifacts. We contribute:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item A set of nine root axioms and definitions, and a traceability scheme in which every statement is linked to the axioms it relies on, the check that evaluates it and the data tables that check reads (Section~\ref{sec:method}).
+\item Seven exact reproductions (C01--C07) and sixteen findings (F01--F16), each with an evidence label, a falsification criterion and, for findings, a tightened wording (Sections~\ref{sec:conf} and \ref{sec:findings}).
+\item A verification package with mutation-tested checks, a layered integrity chain, a hash-chained audit log, quarantine records for three items (F03, F08, F15) and a runnable identifier-overlap module for the contamination question (Section~\ref{sec:package}).
+\end{enumerate}
+
+\section{Evidence standard and root axioms}\label{sec:method}
+\paragraph{Provenance.} The target is the 22-page TMLR version of the paper (PDF sha-256 \texttt{70b99c4d$\ldots$ff47}; the PDF is not redistributed). Mantis Tables 1, 4--8 and 13 were transcribed from the text layer produced by \texttt{pdftotext -layout}. All 36 model rows of Mantis Tables 5 and 6 and all remaining transcribed values match the text layer, and each table caption appears on its recorded page. Mantis Figures 1--3 are page images and were not inspected.
+
+\paragraph{Root axioms.} Table~\ref{tab:axioms} lists the premises, definitions and assumptions on which every statement rests. Axioms A8 and A9 are global (they govern labels and acceptance); A1--A7 are cited by individual statements.
+\begin{table}[t]\centering
+\input{tab_axioms}
+\caption{Root axioms and definitions (layer L0).}\label{tab:axioms}
+\end{table}
+
+\paragraph{Exact arithmetic and evidence labels.} Table entries are stored as integers (hundredths for accuracies, tenths for \mt{1} averages and \mt{6}); means are rational numbers; rounding is half-up on integers (A1). A lint stage rejects floating-point literals, true division and \texttt{float()} in every source file. Each statement carries one or more labels defined in A8: \tg{VERIFIED-CODE}, \tg{DERIVED-ALGEBRA}, \tg{CONFIRMED-ERROR}, \tg{CONFIRMED-SCOPE-LIMIT}, \tg{INFERENCE-ONLY}, \tg{OPEN-CHECK} and \tg{UNVERIFIED-EXTERNAL}.
+
+\paragraph{Statistical screen.} For two systems with accuracies on the same $n$ items, each proportion has variance at most $1/(4n)$, so for independent or non-negatively correlated samples $\mathrm{Var}(d)\le 1/(2n)$ (A7). A difference $d$ is not distinguishable from zero at the two-sided 95\% level when $d^2\cdot 2n \le (1.96)^2 = 2401/625$. With $d$ in units of $10^{-4}$ this is the exact integer test $d^2\cdot 625\cdot 2n > 2401\cdot 10^{8}$. The smallest detectable difference at size $n$ is the least integer $d$ satisfying it, computed with an integer square root. Per-item model outputs are not published, so a paired test, which can be tighter, remains open.
+
+\paragraph{Traceability.} Each statement has one check function in the package (\texttt{claim\_checks.f}$NN$ for finding F$NN$, \texttt{c}$NN$ for reproduction C$NN$), one expected exact value, a list of axioms and a list of data tables. A static call-graph analysis computes the primitives and tables each function reaches; the verifier requires the declared table list to equal the computed one and requires every non-global axiom to be used by at least one statement. Figures quoted in tightened wording are re-rendered from the check output and must appear verbatim. Tables~\ref{tab:findings} and \ref{tab:conf} show the resulting traces.
+
+\paragraph{Layered integrity chain.} The package has six layers: L0 axioms, L1 source data and provenance code, L2 verified primitives, L3 claim bindings and tooling, L4 findings text, and L5 this manuscript with its build tools. The hash of layer $k$ is the SHA-256 of the hash of layer $k-1$ followed by the sorted file digests of layer $k$. A change to any file in layer $k$ therefore changes that layer's hash and every later hash, and leaves earlier hashes unchanged; the verifier tests this property for each layer. Table~\ref{tab:layers} lists the hashes of L0--L4. The hash of L5 cannot appear in a document that it covers; it is recorded in \texttt{layers.json} and in the audit log.
+\begin{table}[t]\centering\small
+\input{tab_layers}
+\caption{Integrity chain over layers L0--L4. Each hash includes the hash of the layer beneath it.}\label{tab:layers}
+\end{table}
+
+\paragraph{Gates.} The verifier runs 75 golden assertions on the primitives and three mutation-testing gates (comparison, arithmetic, constant and boolean mutants) over the primitives, the check functions and the overlap module, which detected 73 of 73, 70 of 70 and 14 of 14 mutants. The first run of the primitive gate detected 53 of 56 mutants; comparators were rewritten as exact-integer tests with tie and boundary cases, after which all were detected, and later additions kept the rate at 100\%. Ten negative controls confirm that tampered expectations, wording, labels, criteria, quarantine records, text patterns, lint inputs, table traces, axiom references and chain hashes are rejected.
+
+\section{Reproduced statements}\label{sec:conf}
+Table~\ref{tab:conf} lists seven statements of the audited paper that reproduce exactly. All eight deltas of the delta row in \mt{5} equal the difference between the best Mantis variant and the best other open model (C01). All \V{C02}{14} of \V{C02}{14} single-image averages in \mt{6} reproduce, including one that counts a zero (F09 below). The averages and difference in \mt{7} reproduce, with a gain of \V{C03}{1.98} points (C03), as do the averages and step improvements in \mt{8}, the first step being \V{C04}{7.04} points (C04). In \mt{1}, \V{C05}{13} of \V{C05}{14} multi-image rows and all \V{C05}{3} single-image rows are consistent with their token totals, and the instance counts sum to the reported 721K (C05). The Mantis-Flamingo gain over OpenFlamingo is \V{C06}{19.16} points (reported as 19.2; C06), and the single-image average drops \V{C07}{4.0}\% from \V{C07}{68.0} to \V{C07}{65.3} (C07). The arithmetic of the paper is therefore largely sound; the findings below concern scope, internal consistency and inference.
+\input{tab_conf}
+
+\section{Findings}\label{sec:findings}
+Table~\ref{tab:findings} lists the findings with their evidence labels, axioms and traced tables; expected outputs are in Appendix~\ref{app:expect}.
+\input{tab_findings}
+
+\subsection{What ``state of the art'' supports (F01, F04)}
+Table~\ref{tab:gpt} compares GPT-4V/o, the closed reference row of \mt{5}, with the best Mantis variant per benchmark. GPT-4V/o exceeds the best Mantis variant on six of eight benchmarks (Q-Bench, Mantis-Eval, BLINK, MileBench, MuirBench, MMIU). A Mantis model is the best open row on all eight, but Mantis-Idefics2 is best on six; Mantis-SigLIP leads on Mantis-Eval and MileBench. The claim of state of the art on all benchmarks is therefore an open-source claim \tg{VERIFIED-CODE}\tg{CONFIRMED-SCOPE-LIMIT}. The statement that Mantis almost matches GPT-4V holds on five benchmarks, where the mean gap is \V{F04}{0.03} points, but over the seven benchmarks with both scores the gap is \V{F04}{4.82}, driven by MuirBench (\V{F04}{23.50}) and MMIU (\V{F04}{10.10}), both measured against GPT-4o.
+\begin{table}[t]\centering\small
+\input{tab_gpt}
+\caption{GPT-4V/o against the best Mantis variant per benchmark (points). $n$ from \mt{4}.}\label{tab:gpt}
+\end{table}
+
+\subsection{The headline gain and its baseline (F02, F03, F14)}
+The average gain of 13 points over Idefics2-8B reproduces exactly: the mean difference over the seven shared benchmarks is \V{F02}{13.017} points, or \V{F02}{11.570} excluding MVBench \tg{VERIFIED-CODE}. The size of the gap is sensitive to the baseline's protocol. Idefics2 scores only \V{F03}{0.40}, \V{F03}{2.09} and \V{F03}{2.38} points above the Random row on MMIU, MuirBench and MVBench. The paper does not state which Idefics2 checkpoint or which prompts were used, so F03 is quarantined \tg{OPEN-CHECK}.
+
+More generally, \V{F14}{25} of \V{F14}{90} baseline cells in \mt{5} (\V{F14}{26} of \V{F14}{120} including Mantis rows) fall below the Random row. This is consistent with answer-format penalties, but the paper does not show the cause \tg{VERIFIED-CODE}\tg{INFERENCE-ONLY}.
+
+\subsection{Dataset accounting (F05--F08)}
+\paragraph{\mt{1} totals (F05).} The Total rows are unweighted means over subsets: the unweighted mean of turns rounds to \V{F05}{14.4} and the single-image totals reproduce exactly. Instance-weighted values differ: \V{F05}{2.75} images and \V{F05}{13.10} turns per instance. The reported \V{F05}{4.7} average images matches neither the unweighted value (\V{F05}{5.26}) nor the weighted one, and the reported \V{F05}{3584} text-plus-image tokens differs from the unweighted \V{F05}{3572} \tg{CONFIRMED-ERROR}.
+
+\paragraph{CoInstruct row (F06).} With 576 tokens per image, the row implies $314 + 2.7\times 576 =$ \V{F06}{1869} tokens, not the reported 1620: the residual is \V{F06}{$-$249.2} against a rounding tolerance of \V{F06}{29.8} (axiom A6). The reported 1620 implies \V{F06}{2.27} images per example. It is the only row outside tolerance \tg{CONFIRMED-ERROR}.
+
+\paragraph{DVQA (F07).} \mt{1} lists DVQA at 200K and the single-image total at \V{F07}{268}K (listed rows sum to \V{F07}{267}K), but Mantis Appendix~A.1 states that only 30K of the 200K were used. The instance-weighted turn average is \V{F07}{13.75} with 30K and \V{F07}{30.46} with 200K; the reported \V{F07}{14.7} equals the unweighted mean \tg{CONFIRMED-ERROR}.
+
+\paragraph{Context length (F08).} For the 576-token variants with an 8,192-token context, VIST averages \V{F08}{12,238} tokens and its 50-image maximum is \V{F08}{28,800} image tokens, both above \V{F08}{8,192}. The paper does not state how such sequences were truncated or filtered \tg{DERIVED-ALGEBRA}\tg{OPEN-CHECK}. F08 is quarantined: the training configuration and VIST's per-example image counts are not published.
+
+\subsection{Reporting errors (F09, F10, F16)}
+\mt{6} averages VILA-1.5 with an OKVQA score of 0.0 (reported \V{F09}{55.7}). Over the other five tasks VILA-1.5 averages \V{F09}{66.88}, above Mantis-SigLIP (\V{F09}{63.56}) and Mantis-CLIP (\V{F09}{61.46}) and below Mantis-Idefics2 (\V{F09}{67.84}) \tg{CONFIRMED-ERROR}. In the Mantis-Flamingo versus Otter comparison (both built on OpenFlamingo; \citealp{awadalla2023openflamingo}), Otter's Mantis-Eval score is \V{F10}{14.29} in \mt{5} but \V{F10}{13.29} in \mt{13}, whose caption says its numbers come from \mt{5}; the reported mean gain of \V{F10}{15.96} becomes \V{F10}{15.76} with the \mt{5} value \tg{CONFIRMED-ERROR}.
+
+Four text inconsistencies (F16) are confirmed by pattern matching: Mantis Figure~2's caption assigns Contrast-Caption to co-reference while \mt{1} and Mantis Section~2.2 assign it to reasoning; Multi-VQA is attributed to GPT-4V in Mantis Section~2.2 and to GPT-4 prompted with captions in Mantis Appendix~A.1; LLaVA \citep{liu2023llava} is cited as Huang et al.\ (2016), the visual storytelling paper \citep{huang2016vist}; and the abstract's ``200x'' contrasts with $140\text{M}/721\text{K}\approx$ \V{F16}{194} (or \V{F16}{198} using 143M), while Mantis Section~1 says 100x \tg{CONFIRMED-ERROR}.
+
+\subsection{Inferences about pre-training, significance and ablations (F11--F13)}
+\paragraph{Pre-training (F11).} The paper concludes that multi-image pre-training is not necessary. Its direct test (\mt{7}), run with QLoRA and DoRA adapters \citep{dettmers2023qlora,liu2024dora}, adds a 100K interleaved subset, which is 1/\V{F11}{1430} of Idefics2's 143M pre-training examples, and obtains an average gain of \V{F11}{1.98} points. None of the five per-benchmark differences passes the unpaired screen, no seeds are reported, and a null result at 1/1430 of the scale cannot speak to large-scale pre-training. Contrasts among the Mantis variants in \mt{5} are confounded by backbone (MPT-7B, LLaMA-3-8B and Mistral-7B in \mt{3}) and visual-token handling; the Idefics2-based variant leads the SigLIP variant by \V{F11}{1.84} points on five benchmarks. The statement is neither established nor refuted \tg{CONFIRMED-SCOPE-LIMIT}.
+
+\paragraph{Significance of headline deltas (F12).} Table~\ref{tab:stat} applies the screen to the delta row of \mt{5}. The Mantis-Eval improvement (\V{F12}{8.30} points, $n=$ \V{F12}{217}) and the MVBench improvement (\V{F12}{1.98} points, $n=$ \V{F12}{4000}) are not distinguishable from zero, because the smallest detectable differences at those sizes are \V{F12}{9.41} and \V{F12}{2.20} points; six of eight pass. Each delta is also a maximum over five variants, which inflates it \tg{DERIVED-ALGEBRA}.
+\begin{table}[t]\centering\small
+\input{tab_stat}
+\caption{Unpaired worst-case 95\% screen on the reported deltas of \mt{5} (points).}\label{tab:stat}
+\end{table}
+
+\paragraph{Subset ablation (F13).} Across the additions in \mt{8}, \V{F13}{9} of \V{F13}{20} step-by-benchmark cells decline. The five-benchmark mean rises at every step, but the last step adds only \V{F13}{0.12} points; the first step compares against the untuned base model, and the addition order is fixed \tg{VERIFIED-CODE}\tg{CONFIRMED-SCOPE-LIMIT}. The statement that every subset contributes positively holds for the mean only.
+
+\subsection{Held-out labels and contamination (F15)}
+The paper reports no overlap analysis between training and held-out benchmarks, while Mantis-Instruct trains on STAR \citep{wu2021star} and NExT-QA \citep{xiao2021nextqa} and evaluates on MVBench \citep{li2023mvbench}. Whether MVBench's STAR-derived items share source videos with the training data is unverified here \tg{UNVERIFIED-EXTERNAL}. F15 is quarantined. The package ships a runnable identifier-overlap module (Section~\ref{sec:package}); it has been exercised only on synthetic fixtures, and an identifier overlap, even if found, would not measure content overlap.
+
+\section{Verification package}\label{sec:package}
+The package (file \texttt{mantis\_audit\_capsule.zip}, standard-library Python) contains the transcribed data, the verified primitives, one check function per statement, the registries and axioms, the overlap module, tests, the mutation-testing harness, the integrity chain tools, the audit log and this manuscript's sources. Running \texttt{python verify.py} performs lint, manifest and layer-chain verification, layer coverage, the golden assertions, registry, figure and trace checks, outline binding, ten negative controls, the overlap fixtures, the three mutation gates, and audit-log replay with hash anchors. With \texttt{--text} it also checks the transcription against the text layer (36/36 rows, seven page-anchored captions) and ten text-layer patterns. Repeated runs from a fresh unzip produce identical output.
+
+\paragraph{Audit log.} State changes of the audit are recorded in an append-only, hash-chained log; each entry was committed only after its inputs had been re-checked and every statement it covers had been traced to the axioms. Table~\ref{tab:log} lists entries 1--7; the entry recording this revision follows in the shipped log. The verifier pins the initial hash and the hashes of entries 3--7 and compares the replayed head with the manifest.
+\begin{table}[t]\centering\small
+\input{tab_log}
+\caption{Audit log entries 1--7. Verified fraction and remaining budget are truncated to four and one decimals.}\label{tab:log}
+\end{table}
+
+\paragraph{Real-data overlap runs.} The module takes explicit train and test manifests and an identifier regex; there are no defaults, and unmatched records fail the run beyond a stated bound. Before any overlap number is treated as \tg{VERIFIED-CODE}, the dataset identifiers and revisions must be confirmed, the normalization rule validated against the actual data, and the run's output kept separate from verification output. These requirements are planned, not yet implemented. The dataset repository names in the F15 blocker text were written from memory and are marked unverified.
+
+\section{Tightened claims}\label{sec:wording}
+Table~\ref{tab:wording} pairs each original claim with its tightened specification; the figures in the tightened text are re-rendered from check outputs by the verifier.
+\input{tab_wording}
+
+\section{Limitations}
+The statistical screen is unpaired and variance-bounded under A7; paired tests need per-item outputs that are not published. Numbers for systems other than Mantis are taken as printed. Tables were transcribed from a text layer, and figures were not inspected. The static trace follows direct references only. Three findings are quarantined and one (F14) carries an inference-only causal clause. The audit log module is a rebuilt subset of the original. Tightened prose is bound to checks through quoted figures, not verified token by token, and the narrative interpretation is the author's. No model was retrained or re-evaluated, so the audit cannot say that any reported accuracy is wrong, only that several statements about it are broader than the evidence printed.
+
+\section{Conclusion}
+The arithmetic in Mantis is largely sound: seven statements reproduce exactly, including the headline gain and the delta row. What does not hold is the breadth of several claims: state of the art is open-source only, the pre-training conclusion is untested at the scale it names, the ablation conclusion is a statement about means, and dataset statistics and two comparisons contain errors. Three questions need artifacts the paper does not provide. We release the checks, the axioms they rest on and the integrity chain that binds them, so that each statement above can be traced to its premises and falsified.
+
+\subsubsection*{Acknowledgments and disclosure}
+No external funding. The analysis and drafting were carried out with an AI model; numerical statements are bound to executed checks, but the prose is not machine-verified and the manuscript has not been peer reviewed. Author and affiliation fields are withheld.
+
+\bibliographystyle{tmlr}
+\bibliography{refs}
+
+\appendix
+\section{Expected check outputs}\label{app:expect}
+Canonical outputs of the check functions; fractions are written $n/d$ and accuracy quantities are in hundredths unless the key says tenths.
+{\small\input{app_expect}}
+
+\section{Reproducing the checks}
+\begin{verbatim}
+python verify.py
+python verify.py --text mantis_text_layer.txt --pdf Mantis.pdf
+python manuscript/build_tables.py BUILD_DIR
+python manuscript/check_manuscript.py manuscript/manuscript.tex BUILD_DIR
+\end{verbatim}
+The text layer is produced with \texttt{pdftotext -layout Mantis.pdf mantis\_text\_layer.txt}. Compiling the manuscript requires \texttt{tmlr.sty} and \texttt{tmlr.bst}, which are not redistributed in the package.
+
+\end{document}
