@@ -1,0 +1,953 @@
+[
+ {
+  "axioms": [
+   "A1",
+   "A2"
+  ],
+  "check": "f01",
+  "claim": "Mantis-Idefics2 achieves SoTA on all the multi-image benchmarks.",
+  "expect": {
+   "best_open": [
+    "Mantis-Idefics2",
+    "Mantis-Idefics2",
+    "Mantis-SigLIP",
+    "Mantis-Idefics2",
+    "Mantis-Idefics2",
+    "Mantis-SigLIP",
+    "Mantis-Idefics2",
+    "Mantis-Idefics2"
+   ],
+   "gpt_beats": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+   ]
+  },
+  "falsifier": "GPT-4V/o row not above the best Mantis row in some listed column, or a non-Mantis open row is best in a column.",
+  "figures": [],
+  "id": "F01",
+  "location": "Abstract; Sec 3.4; Table 5",
+  "quarantine": null,
+  "tables": [
+   "T5"
+  ],
+  "tags": [
+   "VERIFIED-CODE",
+   "CONFIRMED-SCOPE-LIMIT"
+  ],
+  "tightened": "Best open-source results on 8/8 benchmarks (Mantis-Idefics2 on 6/8; Mantis-SigLIP on Mantis-Eval and MileBench); GPT-4V/o is above the best Mantis on 6/8 (Q-Bench, Mantis-Eval, BLINK, MileBench, MuirBench, MMIU)."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A4"
+  ],
+  "check": "f02",
+  "claim": "Mantis-Idefics2 beats Idefics2-8B by an average of 13 absolute points.",
+  "expect": {
+   "gap_hundredths_7": "9112/7",
+   "gap_hundredths_excl_mvbench": "1157/1",
+   "n6": 6,
+   "n7": 7
+  },
+  "falsifier": "Recomputing the shared-benchmark mean from Table 5 gives a value other than 9112/7 hundredths.",
+  "figures": [
+   {
+    "path": "gap_hundredths_7",
+    "places": 3,
+    "scale": 2,
+    "text": "13.017"
+   },
+   {
+    "path": "gap_hundredths_excl_mvbench",
+    "places": 3,
+    "scale": 2,
+    "text": "11.570"
+   }
+  ],
+  "id": "F02",
+  "location": "Abstract; Sec 1; Table 5",
+  "quarantine": null,
+  "tables": [
+   "T5"
+  ],
+  "tags": [
+   "VERIFIED-CODE"
+  ],
+  "tightened": "Mantis-Idefics2 exceeds Idefics2 by 13.017 points averaged over the 7 shared benchmarks (11.570 excluding MVBench); the Idefics2 checkpoint and prompts are unspecified."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2"
+  ],
+  "check": "f03",
+  "claim": "Idefics2 is the strongest multi-image baseline; the 13-point gap measures the value of instruction tuning.",
+  "expect": {
+   "margin_hundredths": [
+    3794,
+    1680,
+    2581,
+    709,
+    238,
+    209,
+    40
+   ]
+  },
+  "falsifier": "Official Idefics2 scores on MMIU, MuirBench and MVBench under the same prompts exceed the Table 5 values by margins comparable to other baselines.",
+  "figures": [
+   {
+    "path": "margin_hundredths.6",
+    "places": 2,
+    "scale": 2,
+    "text": "0.40"
+   },
+   {
+    "path": "margin_hundredths.5",
+    "places": 2,
+    "scale": 2,
+    "text": "2.09"
+   },
+   {
+    "path": "margin_hundredths.4",
+    "places": 2,
+    "scale": 2,
+    "text": "2.38"
+   }
+  ],
+  "id": "F03",
+  "location": "Table 5 (Idefics2 row)",
+  "quarantine": {
+   "blockers": [
+    "Exact Idefics2 checkpoint (base vs instruct) behind Table 5: not stated in the paper.",
+    "Multi-image evaluation harness version and prompts for Idefics2 on MMIU, MuirBench and MVBench: not stated in the paper; per-model outputs unavailable."
+   ],
+   "status": "QUARANTINED"
+  },
+  "tables": [
+   "T5"
+  ],
+  "tags": [
+   "OPEN-CHECK"
+  ],
+  "tightened": "Idefics2 scores 0.40, 2.09 and 2.38 points above the Random row on MMIU, MuirBench and MVBench; the headline gap is protocol-sensitive until the checkpoint and prompts are fixed."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A4"
+  ],
+  "check": "f04",
+  "claim": "Mantis-Idefics2 almost matches the overall performance of GPT-4V.",
+  "expect": {
+   "five_gap_hundredths": "3/1",
+   "mmiu_gap_hundredths": 1010,
+   "muir_gap_hundredths": 2350,
+   "n5": 5,
+   "seven_gap_hundredths": "3375/7"
+  },
+  "falsifier": "Mean over the listed benchmark sets differs from 3/1 (five) or 3375/7 (seven) hundredths.",
+  "figures": [
+   {
+    "path": "five_gap_hundredths",
+    "places": 2,
+    "scale": 2,
+    "text": "0.03"
+   },
+   {
+    "path": "seven_gap_hundredths",
+    "places": 2,
+    "scale": 2,
+    "text": "4.82"
+   },
+   {
+    "path": "muir_gap_hundredths",
+    "places": 2,
+    "scale": 2,
+    "text": "23.50"
+   },
+   {
+    "path": "mmiu_gap_hundredths",
+    "places": 2,
+    "scale": 2,
+    "text": "10.10"
+   }
+  ],
+  "id": "F04",
+  "location": "Sec 3.4; Table 5",
+  "quarantine": null,
+  "tables": [
+   "T5"
+  ],
+  "tags": [
+   "VERIFIED-CODE",
+   "CONFIRMED-SCOPE-LIMIT"
+  ],
+  "tightened": "GPT-4V/o is ahead of Mantis-Idefics2 by 0.03 points on NLVR2, Q-Bench, Mantis-Eval, BLINK and MVBench; over the 7 benchmarks with both scores it is ahead by 4.82 (MuirBench 23.50, MMIU 10.10, both vs GPT-4o)."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A4",
+   "A6"
+  ],
+  "check": "f05",
+  "claim": "Mantis-Instruct totals: 4.7 average images, 14.4 average turns, 555 text tokens, 3584 text+image tokens.",
+  "expect": {
+   "avgi_reported_tenths": 47,
+   "avgi_unweighted_tenths": "737/14",
+   "avgi_weighted_tenths": "19822/721",
+   "lenti_reported": 3584,
+   "lenti_unweighted_rounded": 3572,
+   "turns_reported_tenths": 144,
+   "turns_unweighted_tenths": "1007/7",
+   "turns_weighted_tenths": "94424/721"
+  },
+  "falsifier": "Weighted or unweighted recomputation from the Table 1 rows reproduces 4.7 images or 3584 T+I.",
+  "figures": [
+   {
+    "path": "avgi_weighted_tenths",
+    "places": 2,
+    "scale": 1,
+    "text": "2.75"
+   },
+   {
+    "path": "avgi_unweighted_tenths",
+    "places": 2,
+    "scale": 1,
+    "text": "5.26"
+   },
+   {
+    "path": "avgi_reported_tenths",
+    "places": 1,
+    "scale": 1,
+    "text": "4.7"
+   },
+   {
+    "path": "turns_weighted_tenths",
+    "places": 2,
+    "scale": 1,
+    "text": "13.10"
+   },
+   {
+    "path": "turns_unweighted_tenths",
+    "places": 1,
+    "scale": 1,
+    "text": "14.4"
+   },
+   {
+    "path": "lenti_unweighted_rounded",
+    "places": 0,
+    "scale": 0,
+    "text": "3572"
+   },
+   {
+    "path": "lenti_reported",
+    "places": 0,
+    "scale": 0,
+    "text": "3584"
+   }
+  ],
+  "id": "F05",
+  "location": "Table 1 (Total row)",
+  "quarantine": null,
+  "tables": [
+   "T1"
+  ],
+  "tags": [
+   "CONFIRMED-ERROR",
+   "VERIFIED-CODE"
+  ],
+  "tightened": "Table 1 'Total' rows are unweighted means over subsets (turns 14.4); instance-weighted values are 2.75 images and 13.10 turns; the reported 4.7 images matches neither the unweighted (5.26) nor the weighted value, and the reported 3584 T+I differs from the unweighted 3572."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A5",
+   "A6"
+  ],
+  "check": "f06",
+  "claim": "CoInstruct: 2.7 average images, 314 text tokens, 1620 text+image tokens.",
+  "expect": {
+   "expected_lenti": "9346/5",
+   "flagged": [
+    "CoInstruct"
+   ],
+   "implied_images": "653/288",
+   "residual": "-1246/5",
+   "tolerance": "149/5"
+  },
+  "falsifier": "Another Table 1 row exceeds tolerance, or CoInstruct residual lies within it.",
+  "figures": [
+   {
+    "path": "expected_lenti",
+    "places": 0,
+    "scale": 0,
+    "text": "1869"
+   },
+   {
+    "path": "residual",
+    "places": 1,
+    "scale": 0,
+    "text": "-249.2"
+   },
+   {
+    "path": "tolerance",
+    "places": 1,
+    "scale": 0,
+    "text": "29.8"
+   },
+   {
+    "path": "implied_images",
+    "places": 2,
+    "scale": 0,
+    "text": "2.27"
+   }
+  ],
+  "id": "F06",
+  "location": "Table 1 (CoInstruct row)",
+  "quarantine": null,
+  "tables": [
+   "T1"
+  ],
+  "tags": [
+   "CONFIRMED-ERROR",
+   "VERIFIED-CODE"
+  ],
+  "tightened": "CoInstruct: 314 text + 2.7x576 image tokens = 1869 is not the reported 1620 (residual -249.2 vs tolerance 29.8); 1620 implies 2.27 images per example."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A3",
+   "A4"
+  ],
+  "check": "f07",
+  "claim": "Single-image data total 268K with DVQA at 200K.",
+  "expect": {
+   "listed_sum_k": 267,
+   "reported_total_k": 268,
+   "turns_reported_tenths": 147,
+   "turns_weighted_tenths_dvqa200": "81340/267",
+   "turns_weighted_tenths_dvqa30": "13340/97"
+  },
+  "falsifier": "Released single-image training counts show DVQA at 200K, or Appendix A.1 wording is absent from the text layer.",
+  "figures": [
+   {
+    "path": "turns_weighted_tenths_dvqa30",
+    "places": 2,
+    "scale": 1,
+    "text": "13.75"
+   },
+   {
+    "path": "turns_weighted_tenths_dvqa200",
+    "places": 2,
+    "scale": 1,
+    "text": "30.46"
+   },
+   {
+    "path": "turns_reported_tenths",
+    "places": 1,
+    "scale": 1,
+    "text": "14.7"
+   },
+   {
+    "path": "listed_sum_k",
+    "places": 0,
+    "scale": 0,
+    "text": "267"
+   },
+   {
+    "path": "reported_total_k",
+    "places": 0,
+    "scale": 0,
+    "text": "268"
+   }
+  ],
+  "id": "F07",
+  "location": "Table 1 (DVQA, single-image total) vs Appendix A.1",
+  "quarantine": null,
+  "tables": [
+   "T1"
+  ],
+  "tags": [
+   "CONFIRMED-ERROR"
+  ],
+  "text_checks": [
+   {
+    "id": "F07-appendix-30k",
+    "regex": "we only use 30k out of 200k examples"
+   },
+   {
+    "id": "F07-table-200k",
+    "regex": "DVQA Doc 200K"
+   }
+  ],
+  "tightened": "DVQA is listed at 200K (listed rows sum to 267K; reported total 268K) but Appendix A.1 states only 30K of 200K were used; the instance-weighted turn average is 13.75 with 30K and 30.46 with 200K, versus a reported 14.7 that equals the unweighted mean."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A5"
+  ],
+  "check": "f08",
+  "claim": "Max context 8192 tokens; each image uses 576 tokens in LLaVA-architecture variants; VIST is a training subset.",
+  "expect": {
+   "avg_overflow": [
+    "VIST"
+   ],
+   "ctx": 8192,
+   "max_overflow": [
+    "VIST"
+   ],
+   "vist_avg_tokens": 12238,
+   "vist_max_image_tokens": 28800
+  },
+  "falsifier": "Released training config shows VIST samples were filtered or truncated to fit, or the CLIP/SigLIP variants used 64-token images.",
+  "figures": [
+   {
+    "group": true,
+    "path": "vist_avg_tokens",
+    "places": 0,
+    "scale": 0,
+    "text": "12,238"
+   },
+   {
+    "group": true,
+    "path": "vist_max_image_tokens",
+    "places": 0,
+    "scale": 0,
+    "text": "28,800"
+   },
+   {
+    "group": true,
+    "path": "ctx",
+    "places": 0,
+    "scale": 0,
+    "text": "8,192"
+   }
+  ],
+  "id": "F08",
+  "location": "Sec 2.1; Sec 3.1; Table 1 (VIST)",
+  "quarantine": {
+   "blockers": [
+    "Mantis training code/config: truncation or filtering rule for sequences above 8192 tokens in the 576-token variants: not stated in the paper.",
+    "Per-example image-count histogram for VIST in Mantis-Instruct: only subset averages appear in Table 1."
+   ],
+   "status": "QUARANTINED"
+  },
+  "tables": [
+   "T1"
+  ],
+  "tags": [
+   "DERIVED-ALGEBRA",
+   "OPEN-CHECK"
+  ],
+  "tightened": "VIST averages 12,238 tokens and its 50-image maximum is 28,800 image tokens, both above the 8,192-token context for 576-token variants; the truncation or filtering policy is unreported."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A4"
+  ],
+  "check": "f09",
+  "claim": "VILA-1.5 single-image average is 55.7.",
+  "expect": {
+   "clip_avg5_tenths": "3073/5",
+   "idefics2_avg5_tenths": "3392/5",
+   "okvqa_value_tenths": 0,
+   "reported_avg_tenths": 557,
+   "siglip_avg5_tenths": "3178/5",
+   "vila_avg5_tenths": "3344/5",
+   "vila_gt_clip": true,
+   "vila_gt_siglip": true,
+   "vila_lt_idefics2": true
+  },
+  "falsifier": "VILA-1.5 has a valid OKVQA score in the source evaluation, or the five-task ordering differs.",
+  "figures": [
+   {
+    "path": "reported_avg_tenths",
+    "places": 1,
+    "scale": 1,
+    "text": "55.7"
+   },
+   {
+    "path": "vila_avg5_tenths",
+    "places": 2,
+    "scale": 1,
+    "text": "66.88"
+   },
+   {
+    "path": "siglip_avg5_tenths",
+    "places": 2,
+    "scale": 1,
+    "text": "63.56"
+   },
+   {
+    "path": "clip_avg5_tenths",
+    "places": 2,
+    "scale": 1,
+    "text": "61.46"
+   },
+   {
+    "path": "idefics2_avg5_tenths",
+    "places": 2,
+    "scale": 1,
+    "text": "67.84"
+   }
+  ],
+  "id": "F09",
+  "location": "Table 6 (VILA-1.5 row)",
+  "quarantine": null,
+  "tables": [
+   "T6"
+  ],
+  "tags": [
+   "CONFIRMED-ERROR",
+   "VERIFIED-CODE"
+  ],
+  "tightened": "Table 6 averages VILA-1.5 with OKVQA = 0.0 (reported 55.7); over the other five tasks VILA-1.5 averages 66.88, above Mantis-SigLIP (63.56) and Mantis-CLIP (61.46) and below Mantis-Idefics2 (67.84)."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2"
+  ],
+  "check": "f10",
+  "claim": "Table 13 results are sourced from Table 5.",
+  "expect": {
+   "gap_hundredths": 100,
+   "mean_gain_hundredths_if_t5": "7881/5",
+   "mean_gain_hundredths_t13": "7981/5",
+   "table13_hundredths": 1329,
+   "table5_hundredths": 1429
+  },
+  "falsifier": "The two tables agree on Otter Mantis-Eval after correction of either transcription.",
+  "figures": [
+   {
+    "path": "table5_hundredths",
+    "places": 2,
+    "scale": 2,
+    "text": "14.29"
+   },
+   {
+    "path": "table13_hundredths",
+    "places": 2,
+    "scale": 2,
+    "text": "13.29"
+   },
+   {
+    "path": "mean_gain_hundredths_t13",
+    "places": 2,
+    "scale": 2,
+    "text": "15.96"
+   },
+   {
+    "path": "mean_gain_hundredths_if_t5",
+    "places": 2,
+    "scale": 2,
+    "text": "15.76"
+   }
+  ],
+  "id": "F10",
+  "location": "Tables 5 and 13",
+  "quarantine": null,
+  "tables": [
+   "T13",
+   "T5"
+  ],
+  "tags": [
+   "CONFIRMED-ERROR",
+   "VERIFIED-CODE"
+  ],
+  "tightened": "Otter's Mantis-Eval score is 14.29 in Table 5 and 13.29 in Table 13; the reported mean gain of 15.96 uses 13.29 and becomes 15.76 with 14.29."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A7"
+  ],
+  "check": "f11",
+  "claim": "Multi-image pre-training is not necessary; multi-image ability is not gained through massive pre-training.",
+  "expect": {
+   "avg_gain_hundredths": 198,
+   "diffs": [
+    10,
+    350,
+    600,
+    141,
+    -111
+   ],
+   "idefics2_minus_siglip_5bench_hundredths": "184/1",
+   "pretrain_ratio": "1430/1",
+   "sig": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "falsifier": "A matched-backbone, multi-seed ablation at scale shows a significant gain or none.",
+  "figures": [
+   {
+    "path": "avg_gain_hundredths",
+    "places": 2,
+    "scale": 2,
+    "text": "1.98"
+   },
+   {
+    "path": "pretrain_ratio",
+    "places": 0,
+    "scale": 0,
+    "text": "1430"
+   },
+   {
+    "path": "idefics2_minus_siglip_5bench_hundredths",
+    "places": 2,
+    "scale": 2,
+    "text": "1.84"
+   }
+  ],
+  "id": "F11",
+  "location": "Abstract; Sec 3.4; Sec 3.6; Table 7",
+  "quarantine": null,
+  "tables": [
+   "T5",
+   "T7"
+  ],
+  "tags": [
+   "CONFIRMED-SCOPE-LIMIT",
+   "VERIFIED-CODE"
+  ],
+  "tightened": "A 100K interleaved subset (1/1430 of Idefics2's 143M) adds +1.98 on average in an ablation with no seeds reported; none of the five per-benchmark differences passes an unpaired worst-case 95% test; the Idefics2-SigLIP gap is 1.84 on five benchmarks and confounded by backbone."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A7"
+  ],
+  "check": "f12",
+  "claim": "Mantis improves over the best baseline on every benchmark.",
+  "expect": {
+   "delta_hundredths": [
+    284,
+    1820,
+    830,
+    387,
+    198,
+    310,
+    907,
+    1780
+   ],
+   "min_detectable_hundredths": [
+    167,
+    439,
+    941,
+    318,
+    220,
+    173,
+    272,
+    129
+   ],
+   "n": [
+    6967,
+    1000,
+    217,
+    1901,
+    4000,
+    6440,
+    2600,
+    11600
+   ],
+   "sig": [
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  "falsifier": "A paired test on per-item outputs rejects the null for Mantis-Eval or MVBench.",
+  "figures": [
+   {
+    "path": "delta_hundredths.2",
+    "places": 2,
+    "scale": 2,
+    "text": "8.30"
+   },
+   {
+    "path": "delta_hundredths.4",
+    "places": 2,
+    "scale": 2,
+    "text": "1.98"
+   },
+   {
+    "path": "n.2",
+    "places": 0,
+    "scale": 0,
+    "text": "217"
+   },
+   {
+    "path": "n.4",
+    "places": 0,
+    "scale": 0,
+    "text": "4000"
+   },
+   {
+    "path": "min_detectable_hundredths.2",
+    "places": 2,
+    "scale": 2,
+    "text": "9.41"
+   },
+   {
+    "path": "min_detectable_hundredths.4",
+    "places": 2,
+    "scale": 2,
+    "text": "2.20"
+   }
+  ],
+  "id": "F12",
+  "location": "Table 5 (Delta row); Table 4",
+  "quarantine": null,
+  "tables": [
+   "T4",
+   "T5"
+  ],
+  "tags": [
+   "DERIVED-ALGEBRA"
+  ],
+  "tightened": "Under an unpaired worst-case 95% screen the Mantis-Eval (+8.30, n=217) and MVBench (+1.98, n=4000) improvements are not distinguishable from zero, since the smallest detectable differences at those sizes are 9.41 and 2.20 points; six of eight Delta entries pass; no seeds or confidence intervals are reported and each Delta is a best-of-five-variants maximum."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2"
+  ],
+  "check": "f13",
+  "claim": "As new subsets are added, performance continually improves, proving that every subset contributes positively.",
+  "expect": {
+   "cells": 20,
+   "neg_cells": 9,
+   "step_deltas_hundredths": [
+    704,
+    47,
+    228,
+    12
+   ]
+  },
+  "falsifier": "Order-permuted ablations give consistent per-benchmark gains for every subset.",
+  "figures": [
+   {
+    "path": "neg_cells",
+    "places": 0,
+    "scale": 0,
+    "text": "9"
+   },
+   {
+    "path": "cells",
+    "places": 0,
+    "scale": 0,
+    "text": "20"
+   },
+   {
+    "path": "step_deltas_hundredths.3",
+    "places": 2,
+    "scale": 2,
+    "text": "0.12"
+   }
+  ],
+  "id": "F13",
+  "location": "Sec 3.6; Table 8",
+  "quarantine": null,
+  "tables": [
+   "T8"
+  ],
+  "tags": [
+   "VERIFIED-CODE",
+   "CONFIRMED-SCOPE-LIMIT"
+  ],
+  "tightened": "9 of 20 step-by-benchmark cells decline across the Table 8 additions; the five-benchmark mean rises at every step (+Temporal only 0.12), the first step compares against untuned Idefics2 and the addition order is fixed."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2"
+  ],
+  "check": "f14",
+  "claim": "Baselines perform poorly on multi-image tasks.",
+  "expect": {
+   "all_below_cells": [
+    26,
+    120
+   ],
+   "baseline_below_cells": [
+    25,
+    90
+   ],
+   "openflamingo_below_cells": [
+    5,
+    7
+   ],
+   "otter_below_cells": [
+    4,
+    5
+   ]
+  },
+  "falsifier": "Re-scoring with lenient answer parsing leaves the below-Random counts unchanged (cause then not format).",
+  "figures": [
+   {
+    "path": "baseline_below_cells.0",
+    "places": 0,
+    "scale": 0,
+    "text": "25"
+   },
+   {
+    "path": "baseline_below_cells.1",
+    "places": 0,
+    "scale": 0,
+    "text": "90"
+   },
+   {
+    "path": "all_below_cells.0",
+    "places": 0,
+    "scale": 0,
+    "text": "26"
+   },
+   {
+    "path": "all_below_cells.1",
+    "places": 0,
+    "scale": 0,
+    "text": "120"
+   }
+  ],
+  "id": "F14",
+  "location": "Table 5 (Random row vs model rows)",
+  "quarantine": null,
+  "tables": [
+   "T5"
+  ],
+  "tags": [
+   "VERIFIED-CODE",
+   "INFERENCE-ONLY"
+  ],
+  "tightened": "25 of 90 baseline cells fall below the Random row (26 of 120 including Mantis rows); the cause, for example answer-format penalties, is not shown."
+ },
+ {
+  "axioms": [
+   "A2",
+   "A3"
+  ],
+  "check": "f15",
+  "claim": "Mantis generalizes equivalently well on held-in and held-out benchmarks.",
+  "expect": {
+   "fixture_n_overlap": 2,
+   "fixture_n_test": 4,
+   "fixture_overlap_over_test": "1/2",
+   "fixture_verdict": "ID_OVERLAP_FOUND"
+  },
+  "falsifier": "src/overlap.py on real manifests reports ID_OVERLAP_FOUND (claim supported) or NO_ID_OVERLAP after normalisation (claim weakened; content overlap still untested).",
+  "figures": [],
+  "id": "F15",
+  "location": "Table 1 vs Table 4 (held-out labels)",
+  "quarantine": {
+   "blockers": [
+    "Mantis-Instruct STAR and NExT-QA image/video identifiers (expected release: TIGER-Lab/Mantis-Instruct; unverified): not in the paper; network disabled here.",
+    "MVBench annotation files with per-item video identifiers (expected release: OpenGVLab/MVBench; unverified): not in the paper; network disabled here.",
+    "Identifier normalisation rule from Mantis frame filenames to MVBench video ids: unknown until both manifests are inspected."
+   ],
+   "status": "QUARANTINED"
+  },
+  "tables": [],
+  "tags": [
+   "UNVERIFIED-EXTERNAL",
+   "OPEN-CHECK"
+  ],
+  "tightened": "The paper reports no train-test source-overlap analysis for any held-out benchmark; Mantis-Instruct trains on STAR and NExT-QA; whether MVBench's STAR-derived items share source videos with Mantis-Instruct is unverified."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "check": "f16",
+  "claim": "Text-layer statements on skill assignment, Multi-VQA generator, LLaVA citation, and pre-training ratio.",
+  "expect": {
+   "ratio_140M_over_721K": "20000/103",
+   "ratio_143M_over_721K": "143000/721"
+  },
+  "falsifier": "Any listed passage is absent from the text layer, or the rounded ratios differ.",
+  "figures": [
+   {
+    "path": "ratio_140M_over_721K",
+    "places": 0,
+    "scale": 0,
+    "text": "194"
+   },
+   {
+    "path": "ratio_143M_over_721K",
+    "places": 0,
+    "scale": 0,
+    "text": "198"
+   }
+  ],
+  "id": "F16",
+  "location": "Fig 2 caption; Sec 2.2; App A.1; Sec 2.1/4.1; Abstract; Sec 1",
+  "quarantine": null,
+  "tables": [],
+  "tags": [
+   "CONFIRMED-ERROR"
+  ],
+  "text_checks": [
+   {
+    "id": "F16-fig2-coref",
+    "regex": "Contrastive-?\\s?Captioning is constructed from existing image captioning datasets to enhance LMM.s multi-image .co-reference. ability"
+   },
+   {
+    "id": "F16-table1-reason",
+    "regex": "Contrast-Caption\u2663 Reason 36K"
+   },
+   {
+    "id": "F16-sec22-gpt4v",
+    "regex": "Multi-VQA is synthesized by prompting GPT-4V"
+   },
+   {
+    "id": "F16-appA1-gpt4",
+    "regex": "each question is generated by GPT-4 based on the captions of the images"
+   },
+   {
+    "id": "F16-huang-llava",
+    "regex": "through visual instruction tuning \\(Huang et al\\., 2016\\)"
+   },
+   {
+    "id": "F16-huang-ref",
+    "regex": "Ting-Hao K\\. Huang.{0,400}?Visual storytelling"
+   },
+   {
+    "id": "F16-abstract-200x",
+    "regex": "which is 200x larger than Mantis-Instruct"
+   },
+   {
+    "id": "F16-sec1-100x",
+    "regex": "100x larger datasets"
+   }
+  ],
+  "tightened": "Fig 2's caption assigns Contrast-Caption to co-reference while Table 1 and Sec 2.2 assign it to Reason; Multi-VQA is attributed to GPT-4V (Sec 2.2) and to GPT-4 prompted with captions (App A.1); LLaVA is cited as Huang et al., 2016, the Visual Storytelling paper; the abstract says 200x where 140M/721K is 194x (143M/721K is 198x) and Sec 1 says 100x."
+ }
+]

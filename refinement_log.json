@@ -1,0 +1,135 @@
+[
+ {
+  "direction": "up",
+  "head": "1195a499c64e1db98e9fe8cd8b4e58a600137272681af7a9e391c104fb9333fc",
+  "layer": "L0",
+  "note": "Added nine root axioms/definitions (axioms.json), each tagged premise, definition, assumption or method; two are global (evidence labels, acceptance rule).",
+  "seq": 1
+ },
+ {
+  "direction": "up",
+  "head": "1195a499c64e1db98e9fe8cd8b4e58a600137272681af7a9e391c104fb9333fc",
+  "layer": "L1",
+  "note": "Added page anchors and caption prefixes for the seven transcribed tables; provenance now checks each caption appears on its stated PDF page.",
+  "seq": 2
+ },
+ {
+  "direction": "up",
+  "head": "f66a1b2f5e6d420fc2c42bf889afe5baf09508f4195d5bc13c226e9c81689c79",
+  "layer": "L2",
+  "note": "Added exact minimum-detectable-difference primitive (integer square root, boundary-tested) and the A6 tolerance derivation as an assertion; primitive gate re-run.",
+  "seq": 3
+ },
+ {
+  "direction": "down",
+  "head": "d04bd8dee040748033dca80cef4c5e2ec698002333cb66276dc3dbc18d791ca5",
+  "layer": "L2",
+  "note": "Feedback from the claim layer: shared tolerance constant, a rows-within-tolerance primitive and a five-benchmark slice helper moved into the primitive layer so that claim-layer constants are mutation-tested; primitive gate re-run.",
+  "seq": 4
+ },
+ {
+  "direction": "up",
+  "head": "d04bd8dee040748033dca80cef4c5e2ec698002333cb66276dc3dbc18d791ca5",
+  "layer": "L3",
+  "note": "Added seven positive reproductions (C01-C07), axiom and table traces for every claim, a static call-graph trace from each claim to its data tables, and minimum detectable differences for F12; claim gate re-run.",
+  "seq": 5
+ },
+ {
+  "direction": "up",
+  "head": "c33fcac4ef30283266b6532af4152029549d71300b7378d784db702a59704346",
+  "layer": "L4",
+  "note": "Outline regenerated with root axioms, per-statement axiom and table traces, confirmed reproductions and the layer description; negative-control count updated to ten.",
+  "seq": 6
+ },
+ {
+  "direction": "up",
+  "head": "f599da0b26d236002911db52d50466ac640cb9ae9b6695fa97331cc4ccc34217",
+  "layer": "L5",
+  "note": "Manuscript regenerated in standard professional terminology; added axioms table, traceability description, reproduced-statements section, minimum detectable differences and the layer table; figures bound to both registries (67/67) and a forbidden-term filter added.",
+  "seq": 7
+ },
+ {
+  "direction": "down",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L5",
+  "note": "Manuscript: figures bound figures=67/67 errors=0; compile errors=0, undefined=0, overfull=0, pages=12; generated tables reproduce; source equals compiled source.",
+  "seq": 8
+ },
+ {
+  "direction": "down",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L4",
+  "note": "Findings text: OUTLINE.md == render(registries, axioms).",
+  "seq": 9
+ },
+ {
+  "direction": "down",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L3",
+  "note": "Claim bindings: registry numeric=23/23, figures figures=66/66, axiom trace statements=23 problems=0, gates G1=73/73 G2=70/70 G3=14/14.",
+  "seq": 10
+ },
+ {
+  "direction": "down",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L2",
+  "note": "Primitives: golden assert_statements=75; every claim-layer constant now sits in a tested primitive.",
+  "seq": 11
+ },
+ {
+  "direction": "down",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L1",
+  "note": "Data: transcription rows=36/36 missing_tokens=0 table1_missing=0, page anchors captions=7/7.",
+  "seq": 12
+ },
+ {
+  "direction": "down",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L0",
+  "note": "Axioms: every non-global axiom is cited by at least one statement and every citation resolves (statements=23 problems=0).",
+  "seq": 13
+ },
+ {
+  "direction": "up",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L0",
+  "note": "Final chain verification: root axioms and definitions, 1 files, layer hash e30fbb9e53252d94.",
+  "seq": 14
+ },
+ {
+  "direction": "up",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L1",
+  "note": "Final chain verification: source data and provenance, 2 files, layer hash d035c268981c895f.",
+  "seq": 15
+ },
+ {
+  "direction": "up",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L2",
+  "note": "Final chain verification: verified primitives, 3 files, layer hash c94d4b7a2395d4ee.",
+  "seq": 16
+ },
+ {
+  "direction": "up",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L3",
+  "note": "Final chain verification: claim bindings and tooling, 7 files, layer hash 3dccea2b5057ac1d.",
+  "seq": 17
+ },
+ {
+  "direction": "up",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L4",
+  "note": "Final chain verification: findings text, 2 files, layer hash 8cd46262a1734ce5.",
+  "seq": 18
+ },
+ {
+  "direction": "up",
+  "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+  "layer": "L5",
+  "note": "Final chain verification: manuscript, 5 files, layer hash b8f827ba4eac9573.",
+  "seq": 19
+ }
+]

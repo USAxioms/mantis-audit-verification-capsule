@@ -1,0 +1,67 @@
+{
+ "head": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+ "layers": [
+  {
+   "files": {
+    "axioms.json": "1ca626106845fb09128620326faf32c8abbf9d6cc4dccd45b2036229aa9cedd5"
+   },
+   "hash": "e30fbb9e53252d948b75f314be1a86d1581bd36e41bbb870cf7bad2ad27b37c0",
+   "id": "L0",
+   "name": "root axioms and definitions"
+  },
+  {
+   "files": {
+    "src/data.py": "3f0bd8f90f9e282b5a5b8da6788e017374a53246d910e6e3e3c838af054a0d7e",
+    "src/provenance.py": "9864dd83e4b8c0145359474fcb6d384225308d7d1f83d613094eb8fced36dcd3"
+   },
+   "hash": "d035c268981c895fc789c47d7d9d125d9c053ff6d9d5f49062c2a67143fac22a",
+   "id": "L1",
+   "name": "source data and provenance"
+  },
+  {
+   "files": {
+    "src/checks.py": "23879edd1a8a29e04f92c65da1b41a3153ef737c34c76a6ad3a17793eae04d75",
+    "tests/mutation_gate.py": "55b6c00038b76c530e97d96224c70d9b16b04d5cfb8f9126a81643f31611fe7c",
+    "tests/tests.py": "bc33df37916fb6cecc6f15d56c6253aea3b73ca054d1a71ff0f1eb04a7890fac"
+   },
+   "hash": "c94d4b7a2395d4ee37c70f690c6275f7aff7cca8076216b9b44e1e6ebe06fcf1",
+   "id": "L2",
+   "name": "verified primitives"
+  },
+  {
+   "files": {
+    "claims.json": "cfe24f186f0ba28fd8461756e0566a8deb0da0d4222806fd571a1c153854ffb2",
+    "confirmations.json": "17dd52a39582ce201779dfb3c9c28f7b6ae758dc7efb3239d07f399275cd145e",
+    "src/claim_checks.py": "440d1479e62d19bce9c389d521aaa8454ae9f8ce2582c05251ceb9d3292ce95b",
+    "src/claims_runner.py": "5da0b82421218fc44f64b5c215131ea4a58f5a45ceede531061d9f0bc30f2902",
+    "src/overlap.py": "14af8a3106c6a115f84220a01974d50864d02c9eed1b7979dc87997ceaaa3801",
+    "src/trace.py": "bac2a6ab23a5095087f937ef3c8fb9fe5bdab94a99e9d58748e7055e0b617ced",
+    "tests/test_overlap.py": "43d68bb41c9ded73bafa96f604614301e6bcd9eaacc36d0da2419a9b39f03964"
+   },
+   "hash": "3dccea2b5057ac1d58edb9a73b3c5a3522e1dc58386e6b7566a03afddc6a8b8b",
+   "id": "L3",
+   "name": "claim bindings and tooling"
+  },
+  {
+   "files": {
+    "outline/OUTLINE.md": "80da74068fb248d20fcb97cf765f8885fb4eea17cea86e77682e4ddec45f43f9",
+    "tools/render_outline.py": "1d018eb66cccbac2171df7bf61fc905743d1ceb3792ac75e8ece77a5cabf394e"
+   },
+   "hash": "8cd46262a1734ce5cc4d9360f1b20926c4ce9b1206a79cefd67aa7a9e724ecd1",
+   "id": "L4",
+   "name": "findings text"
+  },
+  {
+   "files": {
+    "README.md": "e086dc6f1cb3deffd84b9015eca8b9928b0b4a23b3a76d09384f83bf5608e1e3",
+    "manuscript/build_tables.py": "0a4e5e02230775f4b8bdb0181134d4bf8b228c450352bea151a1c1d3f5ee8dcb",
+    "manuscript/check_manuscript.py": "a812482005a931951e189ac167ae1ba0470165c72eb278bc75b375c429787f95",
+    "manuscript/manuscript.tex": "26cf579a51c988c96c1968331e4d491479cf363aa2563465791b2f6d91f272bd",
+    "manuscript/refs.bib": "13b112893604b245b8265790424ff48e32eb53a2c90de255dc9d69f57592658f"
+   },
+   "hash": "b8f827ba4eac9573e129182d48cfa012c1d0c6ea613eb49800c7b6c6c61016c7",
+   "id": "L5",
+   "name": "manuscript"
+  }
+ ]
+}

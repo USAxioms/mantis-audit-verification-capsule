@@ -1,0 +1,270 @@
+[
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A4"
+  ],
+  "check": "c01",
+  "claim": "The Delta row gives each benchmark's gain of the best Mantis model over the best baseline.",
+  "expect": {
+   "all_match": true,
+   "computed": [
+    284,
+    1820,
+    830,
+    387,
+    198,
+    310,
+    907,
+    1780
+   ]
+  },
+  "falsifier": "Any computed delta differs from the printed value.",
+  "figures": [],
+  "id": "C01",
+  "location": "Table 5 (Delta row)",
+  "quarantine": null,
+  "tables": [
+   "T5"
+  ],
+  "tags": [
+   "VERIFIED-CODE"
+  ],
+  "tightened": "All eight reported deltas equal the difference between the best Mantis variant and the best non-Mantis open model in the transcribed table."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A4"
+  ],
+  "check": "c02",
+  "claim": "Single-image averages are the mean of six task scores.",
+  "expect": {
+   "matching_rows": 14,
+   "rows": 14
+  },
+  "falsifier": "Any row's mean, rounded half up to one decimal, differs from the printed average.",
+  "figures": [
+   {
+    "path": "matching_rows",
+    "places": 0,
+    "scale": 0,
+    "text": "14"
+   },
+   {
+    "path": "rows",
+    "places": 0,
+    "scale": 0,
+    "text": "14"
+   }
+  ],
+  "id": "C02",
+  "location": "Table 6 (Avg column)",
+  "quarantine": null,
+  "tables": [
+   "T6"
+  ],
+  "tags": [
+   "VERIFIED-CODE"
+  ],
+  "tightened": "All 14 reported single-image averages reproduce from their six task scores (14 of 14 rows), including the VILA-1.5 average, which includes a zero (see F09)."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A4"
+  ],
+  "check": "c03",
+  "claim": "Additional interleaved pre-training raises the five-benchmark average by 1.98.",
+  "expect": {
+   "avg_a_matches": true,
+   "avg_b_matches": true,
+   "delta_hundredths": 198
+  },
+  "falsifier": "Either average or the difference recomputes to another value.",
+  "figures": [
+   {
+    "path": "delta_hundredths",
+    "places": 2,
+    "scale": 2,
+    "text": "1.98"
+   }
+  ],
+  "id": "C03",
+  "location": "Table 7",
+  "quarantine": null,
+  "tables": [
+   "T7"
+  ],
+  "tags": [
+   "VERIFIED-CODE"
+  ],
+  "tightened": "Both Table 7 averages and the reported +1.98 difference reproduce exactly."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A4"
+  ],
+  "check": "c04",
+  "claim": "Each added subset group raises the five-benchmark average.",
+  "expect": {
+   "averages_match": true,
+   "step_deltas_hundredths": [
+    704,
+    47,
+    228,
+    12
+   ],
+   "step_deltas_match": true
+  },
+  "falsifier": "Any average or step improvement differs from the printed value.",
+  "figures": [
+   {
+    "path": "step_deltas_hundredths.0",
+    "places": 2,
+    "scale": 2,
+    "text": "7.04"
+   }
+  ],
+  "id": "C04",
+  "location": "Table 8",
+  "quarantine": null,
+  "tables": [
+   "T8"
+  ],
+  "tags": [
+   "VERIFIED-CODE"
+  ],
+  "tightened": "All five Table 8 averages and the four step improvements (the first being 7.04 points) reproduce from the unrounded means."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A4",
+   "A5",
+   "A6"
+  ],
+  "check": "c05",
+  "claim": "Table 1 lists average images, text tokens and text-plus-image tokens per subset.",
+  "expect": {
+   "listed_instances_k": 721,
+   "reported_instances_k": 721,
+   "rows": 14,
+   "rows_within_tolerance": 13,
+   "single_rows_within_tolerance": 3
+  },
+  "falsifier": "A different number of rows falls within the A6 tolerance, or the instance counts do not sum to 721K.",
+  "figures": [
+   {
+    "path": "rows_within_tolerance",
+    "places": 0,
+    "scale": 0,
+    "text": "13"
+   },
+   {
+    "path": "rows",
+    "places": 0,
+    "scale": 0,
+    "text": "14"
+   },
+   {
+    "path": "single_rows_within_tolerance",
+    "places": 0,
+    "scale": 0,
+    "text": "3"
+   }
+  ],
+  "id": "C05",
+  "location": "Table 1 (rows and totals)",
+  "quarantine": null,
+  "tables": [
+   "T1"
+  ],
+  "tags": [
+   "VERIFIED-CODE"
+  ],
+  "tightened": "13 of 14 multi-image rows and 3 of 3 single-image rows are consistent with their text-plus-image token totals at 576 tokens per image; the listed instance counts sum to the reported 721K."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A4"
+  ],
+  "check": "c06",
+  "claim": "Fine-tuning on Mantis-Instruct raised Mantis-Flamingo's average by 19.2 points.",
+  "expect": {
+   "gain_hundredths": "9578/5"
+  },
+  "falsifier": "The five-benchmark mean difference is not 9578/5 hundredths.",
+  "figures": [
+   {
+    "path": "gain_hundredths",
+    "places": 2,
+    "scale": 2,
+    "text": "19.16"
+   }
+  ],
+  "id": "C06",
+  "location": "Sec 3.6; Tables 5 and 13",
+  "quarantine": null,
+  "tables": [
+   "T5"
+  ],
+  "tags": [
+   "VERIFIED-CODE"
+  ],
+  "tightened": "The average gain of Mantis-Flamingo over OpenFlamingo on the five benchmarks is 19.16 points, which the paper reports as 19.2."
+ },
+ {
+  "axioms": [
+   "A1",
+   "A2",
+   "A4"
+  ],
+  "check": "c07",
+  "claim": "The average single-image drop from Idefics2 to Mantis-Idefics2 is 4%.",
+  "expect": {
+   "idefics2_avg_tenths": 680,
+   "mantis_idefics2_avg_tenths": 653,
+   "relative_drop_percent": "135/34"
+  },
+  "falsifier": "The relative drop of the two averages is not 135/34 percent.",
+  "figures": [
+   {
+    "path": "relative_drop_percent",
+    "places": 1,
+    "scale": 0,
+    "text": "4.0"
+   },
+   {
+    "path": "idefics2_avg_tenths",
+    "places": 1,
+    "scale": 1,
+    "text": "68.0"
+   },
+   {
+    "path": "mantis_idefics2_avg_tenths",
+    "places": 1,
+    "scale": 1,
+    "text": "65.3"
+   }
+  ],
+  "id": "C07",
+  "location": "Sec 3.5; Table 6",
+  "quarantine": null,
+  "tables": [
+   "T6"
+  ],
+  "tags": [
+   "VERIFIED-CODE"
+  ],
+  "tightened": "Mantis-Idefics2's single-image average (65.3) is 4.0% below Idefics2's (68.0), matching the reported 4%."
+ }
+]
